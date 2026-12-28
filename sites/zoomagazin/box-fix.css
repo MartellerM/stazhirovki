@@ -1,0 +1,74 @@
+/* Final box composition from the user's sketch. Loaded after style.css. */
+.hero-art .box { isolation: isolate; }
+
+.hero-art .box .box-lid {
+  left: -58px;
+  right: auto;
+  top: 5px;
+  width: 72px;
+  height: 202px;
+  z-index: 1;
+  border: 3px solid var(--line);
+  border-radius: 4px;
+  background: linear-gradient(145deg, #e9a25c, #ce8140);
+  box-shadow: none;
+  opacity: 0;
+  transform: translate(48px, -18px) rotate(74deg) scale(.7);
+  transform-origin: 100% 15px;
+  transition: transform .58s cubic-bezier(.22,.8,.24,1), box-shadow .35s ease, opacity .18s ease;
+}
+
+.hero-art .box .box-lid::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 2px dashed rgba(91,54,28,.25);
+  border-radius: 3px;
+}
+
+.hero-art .box:hover .box-lid,
+.hero-art .box:focus-visible .box-lid {
+  opacity: 1;
+  transform: translate(0, 2px) rotate(9deg) scale(1);
+  box-shadow: -5px 8px 0 rgba(55,37,24,.2);
+}
+
+.hero-art .box .box-surprise {
+  left: 12px;
+  right: 12px;
+  top: -70px;
+  height: 90px;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.hero-art .box .box-surprise img {
+  width: 270px;
+  top: 8px;
+  bottom: auto;
+  opacity: 0;
+  transform: translate(-50%, 46px) scale(.92);
+  filter: drop-shadow(2px 4px 2px rgba(55,38,27,.2));
+  transition: opacity .18s ease, transform .55s cubic-bezier(.2,.82,.25,1);
+}
+
+.hero-art .box:hover .box-surprise img,
+.hero-art .box:focus-visible .box-surprise img {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(.92);
+}
+
+.hero-art .box .box-label { z-index: 5; }
+.hero-art .box::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  left: 14px;
+  right: 14px;
+  top: 10px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9c5f2f;
+  opacity: .42;
+}
+.floating.ball, .floating.bone { display: none !important; }

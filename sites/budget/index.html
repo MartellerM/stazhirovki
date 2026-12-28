@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#10130f" />
+  <title>Семейный бюджет AI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-view-link="overview"><span class="brand-mark">С</span><span>Семейный<br><b>бюджет AI</b></span></a>
+      <nav id="nav">
+        <button class="nav-item active" data-view="overview"><span>⌂</span>Обзор</button>
+        <button class="nav-item" data-view="operations"><span>↕</span>Операции</button>
+        <button class="nav-item" data-view="budget"><span>◫</span>Бюджет</button>
+        <button class="nav-item" data-view="import"><span>⇧</span>Импорт выписки</button>
+        <button class="nav-item" data-view="assistant"><span>✦</span>AI-помощник<i>beta</i></button>
+      </nav>
+      <div class="side-card"><span class="pulse" id="onec-pulse"></span><div><b id="onec-status">Проверяем 1С…</b><small id="onec-detail">Подключение к базе</small></div></div>
+      <div class="profile"><div class="avatar">МА</div><div><b>Мария и Анна</b><small>Сёстры · общий бюджет</small></div><button>•••</button></div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div><p class="eyebrow" id="eyebrow">17 ноября 2026</p><h1 id="page-title">Доброе утро, Анна</h1></div>
+        <div class="header-actions"><button class="icon-btn" id="notification">♢<span></span></button><button class="primary" id="quick-add">＋ Добавить операцию</button></div>
+      </header>
+
+      <section class="view active" id="overview">
+        <div class="hero-grid">
+          <article class="balance-card">
+            <div class="card-head"><span>Доступно семье</span><button class="ghost" id="mask-balance">◉</button></div>
+            <div class="balance" data-money="187450">187 450 ₽</div>
+            <div class="trend positive">↗ 12 300 ₽ <span>за ноябрь</span></div>
+            <div class="accounts"><div><span class="bank-dot green"></span><p>Основная карта</p><b>124 280 ₽</b></div><div><span class="bank-dot purple"></span><p>Накопительный</p><b>58 170 ₽</b></div><div><span class="bank-dot sand"></span><p>Наличные</p><b>5 000 ₽</b></div></div>
+          </article>
+          <article class="forecast-card">
+            <div class="card-head"><span>Прогноз на 30 ноября</span><span class="tag">AI-прогноз</span></div>
+            <div class="forecast-value">152 300 ₽</div>
+            <div class="mini-chart"><svg viewBox="0 0 420 110" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6e56f" stop-opacity=".35"/><stop offset="1" stop-color="#b6e56f" stop-opacity="0"/></linearGradient></defs><path d="M0,28 C45,35 55,20 98,36 S160,50 190,42 S240,72 276,60 S330,54 360,76 S400,72 420,88 L420,110 L0,110Z" fill="url(#area)"/><path d="M0,28 C45,35 55,20 98,36 S160,50 190,42 S240,72 276,60 S330,54 360,76 S400,72 420,88" fill="none" stroke="#9bc954" stroke-width="3"/></svg></div>
+            <p class="forecast-note">После всех запланированных платежей останется <b>на 18% больше</b>, чем в прошлом месяце.</p>
+          </article>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat"><span class="stat-icon income">↙</span><div><small>Доходы в ноябре</small><b>214 000 ₽</b><em>+8% к октябрю</em></div></article>
+          <article class="stat"><span class="stat-icon expense">↗</span><div><small>Расходы в ноябре</small><b>126 550 ₽</b><em class="neutral">62% от бюджета</em></div></article>
+          <article class="stat"><span class="stat-icon target">◎</span><div><small>Свободно до лимита</small><b>46 450 ₽</b><em>Всё под контролем</em></div></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel budget-panel">
+            <div class="panel-title"><div><p class="eyebrow">НОЯБРЬ</p><h2>Бюджет по категориям</h2></div><button class="text-btn" data-view-jump="budget">Весь бюджет →</button></div>
+            <div id="budget-list"></div>
+          </article>
+          <article class="panel transactions-panel">
+            <div class="panel-title"><div><p class="eyebrow">ПОСЛЕДНИЕ</p><h2>Операции</h2></div><button class="text-btn" data-view-jump="operations">Все операции →</button></div>
+            <div id="recent-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="operations">
+        <div class="section-tools"><div class="search">⌕ <input id="operation-search" placeholder="Поиск по операциям" /></div><select id="operation-filter"><option value="all">Все категории</option><option>Продукты</option><option>Транспорт</option><option>Рестораны</option><option>Доход</option></select></div>
+        <article class="panel table-panel"><div class="panel-title"><div><p class="eyebrow">ЕДИНАЯ БАЗА 1С</p><h2>История операций</h2></div><span class="tag">8 операций</span></div><div id="operations-table"></div></article>
+      </section>
+
+      <section class="view" id="budget">
+        <div class="budget-summary"><article><small>План расходов</small><b>173 000 ₽</b></article><article><small>Факт</small><b>126 550 ₽</b></article><article><small>Отклонение</small><b class="good">−46 450 ₽</b></article><article><small>Исполнение</small><b>73%</b></article></div>
+        <article class="panel"><div class="panel-title"><div><p class="eyebrow">ПЛАН-ФАКТ</p><h2>Лимиты ноября</h2></div><button class="secondary" id="edit-limits">Настроить лимиты</button></div><div id="budget-detail"></div></article>
+      </section>
+
+      <section class="view" id="import">
+        <div class="import-layout">
+          <article class="panel upload-panel"><div class="upload-icon">⇧</div><h2>Загрузите банковскую выписку</h2><p>CSV или Excel до 10 МБ. Перед записью в 1С вы увидите все операции и возможные совпадения.</p><label class="primary file-label">Выбрать файл<input type="file" id="statement-file" accept=".csv,.xlsx,.xls" hidden></label><button class="text-btn" id="demo-import">или открыть демо-выписку</button></article>
+          <aside class="panel import-info"><p class="eyebrow">БЕЗОПАСНЫЙ ИМПОРТ</p><h2>Что проверит система</h2><ul><li><span>✓</span>Тип и сумму каждой операции</li><li><span>✓</span>Категории расходов</li><li><span>✓</span>Дубли по ID банка</li><li><span>✓</span>Совпадения с ручным вводом</li><li><span>✓</span>Ошибки отдельных строк</li></ul></aside>
+        </div>
+        <article class="panel preview-panel hidden" id="import-preview"><div class="panel-title"><div><p class="eyebrow">ПРЕДПРОСМОТР</p><h2>Операции к загрузке</h2></div><span class="tag warning">1 совпадение</span></div><div id="import-table"></div><div class="import-footer"><p><b>3 новые операции</b><span>1 запись будет сопоставлена, дублей не появится</span></p><button class="primary" id="confirm-import">Загрузить в 1С</button></div></article>
+      </section>
+
+      <section class="view" id="assistant">
+        <div class="assistant-shell">
+          <div class="chat-head"><div class="ai-orb">Я</div><div><h2>Помощник на YandexGPT</h2><p><span class="pulse" id="ai-pulse"></span> <span id="ai-status">Проверяем подключение…</span></p></div><button class="ghost" id="clear-chat">Очистить</button></div>
+          <div class="chat" id="chat"><div class="message ai"><div class="bubble">Привет! Я могу проанализировать бюджет, найти операции или подготовить доход и расход. Финансовые данные изменю только после твоего подтверждения.</div><time>10:24</time></div></div>
+          <div class="suggestions" id="suggestions"><button>На сколько превышен бюджет ресторанов?</button><button>Сколько останется после платежей?</button><button>Запиши расход 2300 ₽ на такси</button></div>
+          <form class="chat-input" id="chat-form"><button type="button" title="Голосовое сообщение" id="voice-btn">◉</button><input id="chat-text" placeholder="Спросите о финансах или добавьте операцию…" autocomplete="off"><button class="send" type="submit">↑</button></form>
+          <p class="ai-disclaimer">AI может ошибаться. Все действия требуют подтверждения и проверяются сервером 1С.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="modal" id="operation-modal"><button class="modal-close" data-close>×</button><p class="eyebrow">НОВАЯ ОПЕРАЦИЯ</p><h2>Добавить расход</h2><form id="operation-form"><div class="segmented"><button type="button" class="active">Расход</button><button type="button">Доход</button><button type="button">Перевод</button></div><label>Сумма<div class="amount-input"><input required id="new-amount" inputmode="decimal" placeholder="0"><span>₽</span></div></label><div class="form-row"><label>Категория<select id="new-category"><option>Продукты</option><option>Транспорт</option><option>Рестораны</option><option>Дом</option><option>Развлечения</option></select></label><label>Счёт<select><option>Основная карта</option><option>Наличные</option></select></label></div><label>Комментарий<input id="new-comment" placeholder="Например, покупки на неделю"></label><div class="modal-actions"><button type="button" class="secondary" data-close>Отмена</button><button class="primary" type="submit">Сохранить в 1С</button></div></form></div>
+    <div class="modal hidden" id="confirm-modal"><p class="eyebrow">ПОДТВЕРЖДЕНИЕ ДЕЙСТВИЯ</p><h2>Создать расход?</h2><div class="confirm-card"><span class="category-icon transport">⌁</span><div><b>Такси</b><small>Сегодня · Основная карта</small></div><strong>−2 300 ₽</strong></div><p>Помощник подготовил операцию, но она ещё не влияет на баланс.</p><div class="modal-actions"><button class="secondary" data-close>Отменить</button><button class="primary" id="ai-confirm">Подтвердить в 1С</button></div></div>
+  </div>
+  <div class="toast hidden" id="toast"><span>✓</span><div><b id="toast-title">Готово</b><small id="toast-text">Данные сохранены</small></div></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8ec">
+  <title>Хвостики и лапки — зоомагазин</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Neucha&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="box-fix.css">
+  <link rel="stylesheet" href="care-menu.css?v=real-animals-2">
+</head>
+<body>
+  <div class="paw-trail" aria-hidden="true"></div>
+  <header class="header">
+    <a class="logo" href="#top" aria-label="На главную"><span>Хвостики</span><b>&</b><span>лапки</span><i>🐾</i></a>
+    <nav class="nav" aria-label="Главное меню">
+      <a href="#pets">Питомцы</a><a href="#catalog">Каталог</a><a href="#quiz">Подбор</a><a href="#stories">Истории</a>
+    </nav>
+    <button class="cart-button" id="cartButton" aria-label="Открыть корзину">
+      <span class="cart-cat" id="cartCat">😴</span><span>Корзина</span><b id="cartCount">0</b>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero section">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">ЗАБОТА В КАЖДОЙ ПОСЫЛКЕ</span>
+        <h1>Ещё один повод<br><em>вилять хвостиком</em></h1>
+        <p>Вкусное, полезное и очень любимое — подберём всё необходимое именно для вашего питомца.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#catalog">В каталог <span>→</span></a>
+          <a class="button ghost" href="#quiz">Подобрать товары</a>
+        </div>
+        <div class="hero-notes"><span>✓ Доставка от 2 часов</span><span>✓ Советы зоолога</span></div>
+      </div>
+      <div class="hero-art reveal" aria-label="Весёлые питомцы">
+        <div class="blob"></div>
+        <button class="photo-pet puppy-photo" data-animal="puppy" aria-label="Погладить щенка"><span class="pet-body"><img class="pet-open" src="assets/hero-puppy.png" alt="Золотистый щенок"><img class="pet-closed" src="assets/hero-puppy-closed.png" alt=""></span><span class="pet-heart">♥</span></button>
+        <div class="box" tabindex="0" aria-label="Посылка с подарками для питомцев">
+          <span class="box-lid"></span>
+          <span class="box-surprise" aria-hidden="true"><img src="assets/box-pet-goodies-v2.png" alt=""></span>
+          <span class="box-label">ПОСЫЛКА<br><small>с любовью</small></span>
+          <span class="box-hint">Загляни внутрь!</span>
+        </div>
+        <button class="photo-pet kitten-photo" data-animal="kitten" aria-label="Погладить котёнка"><span class="pet-body"><img class="pet-open" src="assets/hero-kitten.png" alt="Серо-белый котёнок"><img class="pet-closed" src="assets/hero-kitten-closed.png" alt=""></span><span class="pet-heart">♥</span></button>
+        <div class="speech" id="heroSpeech"><small>НАВЕДИ НА НАС</small><b>Мы следим за курсором!</b></div>
+      </div>
+    </section>
+
+    <section class="ticker care-nav" aria-label="Подсказки по уходу">
+      <div class="care-nav-inner">
+        <button data-care="fish"><img src="assets/care-nav-fish.jpg" alt="Золотая рыбка"><b>Рыбки</b><small>Уход за аквариумом</small></button>
+        <button data-care="cats"><img src="assets/care-nav-cat.jpg" alt="Рыжий кот"><b>Котики</b><small>Здоровье и уют</small></button>
+        <button data-care="rodents"><img src="assets/care-nav-hamster.jpg" alt="Хомяк"><b>Грызуны</b><small>Чистота и питание</small></button>
+        <button data-care="dogs"><img src="assets/care-nav-dog.jpg" alt="Золотистый ретривер"><b>Собачки</b><small>Прогулки и забота</small></button>
+        <button data-care="parrots"><img src="assets/care-nav-parrot.jpg" alt="Зелёный попугай"><b>Попугаи</b><small>Клетка и общение</small></button>
+      </div>
+    </section>
+
+    <section class="section pets-section" id="pets">
+      <div class="section-head reveal"><div><span class="eyebrow">КОМУ ВЫБИРАЕМ?</span><h2>Каждому — своё любимое</h2></div><p>Нажмите на питомца, чтобы отфильтровать каталог</p></div>
+      <div class="pet-grid reveal">
+        <button class="pet-card mint" data-category="dogs"><span class="pet-emoji">🐶</span><b>Собакам</b><small>126 товаров</small></button>
+        <button class="pet-card peach" data-category="cats"><span class="pet-emoji">🐱</span><b>Кошкам</b><small>148 товаров</small></button>
+        <button class="pet-card yellow" data-category="birds"><span class="pet-emoji">🦜</span><b>Птицам</b><small>52 товара</small></button>
+        <button class="pet-card lilac" data-category="rodents"><span class="pet-emoji">🐹</span><b>Грызунам</b><small>64 товара</small></button>
+        <button class="pet-card blue" data-category="fish"><span class="pet-emoji">🐠</span><b>Рыбкам</b><small>37 товаров</small></button>
+      </div>
+    </section>
+
+    <section class="section catalog-section" id="catalog">
+      <div class="section-head reveal"><div><span class="eyebrow">ХИТЫ ХВОСТИКОВ</span><h2>Любимчики недели</h2></div><button class="text-button" id="showAll">Смотреть всё →</button></div>
+      <div class="filters reveal" role="group" aria-label="Фильтры товаров">
+        <button class="filter active" data-filter="all">Всё</button><button class="filter" data-filter="food">🥕 Вкусное</button><button class="filter" data-filter="play">🎾 Для игр</button><button class="filter" data-filter="sleep">🌙 Для сна</button><button class="filter" data-filter="care">✨ Уход</button>
+      </div>
+      <div class="products" id="products"></div>
+    </section>
+
+    <section class="section quiz" id="quiz">
+      <div class="quiz-visual reveal"><div class="quiz-pet" id="quizPet">🐾</div><div class="quiz-bubble" id="quizBubble">Расскажи мне о своём друге!</div><span>✦</span><span>♥</span></div>
+      <div class="quiz-card reveal">
+        <span class="eyebrow">ЛАПКА ПОМОЩИ</span><div class="progress"><i id="progressBar"></i></div>
+        <div id="quizContent"></div>
+      </div>
+    </section>
+
+    <section class="section promo reveal">
+      <div><span class="eyebrow">ПОДПИСКА «СЫТЫЙ ХВОСТ»</span><h2>Корм приезжает сам.<br>Миска никогда не пустует.</h2><p>Настройте регулярную доставку и экономьте до 15% на каждом заказе.</p><button class="button dark" id="learnMore">Как это работает</button></div>
+      <div class="promo-art"><span>🥫</span><span>📦</span><span>🐕</span><b>-15%</b></div>
+    </section>
+
+    <section class="section stories" id="stories">
+      <div class="section-head reveal"><div><span class="eyebrow">НАШИ ПОКУПАТЕЛИ</span><h2>Счастливые мордочки</h2></div><p>#хвостикиилапки</p></div>
+      <div class="polaroids reveal">
+        <article><div>🐕</div><b>Это Боня</b><small>Обожает канаты и печеньки</small></article>
+        <article><div>🐈</div><b>Это Персик</b><small>Главный эксперт по коробкам</small></article>
+        <article><div>🐹</div><b>Это Пончик</b><small>Профессиональный хрустель</small></article>
+      </div>
+    </section>
+
+    <section class="section newsletter reveal">
+      <div><span>💌</span><h2>Добрые письма без спама</h2><p>Акции, полезные советы и одна смешная мордочка каждую неделю.</p></div>
+      <form id="newsletterForm"><input type="email" placeholder="Ваш email" required><button class="button primary">Подписаться</button></form>
+    </section>
+  </main>
+
+  <footer><a class="logo" href="#top"><span>Хвостики</span><b>&</b><span>лапки</span><i>🐾</i></a><p>© 2026. Сделано с любовью к тем, у кого есть лапки.</p><div><a href="#">Доставка</a><a href="#">Контакты</a><a href="#">Помощь</a></div></footer>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Корзина">
+    <div class="cart-head"><div><small>ВАША КОРЗИНА</small><h2>Коробка радости</h2></div><button id="closeCart" aria-label="Закрыть">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer"><div><span>Итого</span><b id="cartTotal">0 ₽</b></div><button class="button primary" id="checkout">Оформить заказ</button></div>
+  </aside>
+  <div class="care-overlay" id="careOverlay"></div>
+  <section class="care-modal" id="careModal" role="dialog" aria-modal="true" aria-labelledby="careTitle">
+    <button class="care-close" id="careClose" aria-label="Закрыть подсказку">×</button>
+    <div class="care-copy"><span class="eyebrow">ЛАПКА ПОМОЩИ</span><h2 id="careTitle">Подсказка по уходу</h2><p id="careText"></p><ul id="careTips"></ul></div>
+    <div class="care-poster"><img id="careImage" src="" alt=""></div>
+  </section>
+  <nav class="mobile-nav"><a href="#top">⌂<small>Главная</small></a><a href="#catalog">▦<small>Каталог</small></a><a href="#quiz" class="mobile-paw">🐾</a><a href="#stories">♡<small>Любимое</small></a><button id="mobileCart">▢<small>Корзина</small><b id="mobileCount">0</b></button></nav>
+  <script src="script.js?v=care-menu-1"></script>
+</body>
+</html>
